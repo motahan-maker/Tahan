@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme {
+  /* Light mode colors - Modern and Professional */
+  --color-background: hsl(0 0% 98%);
+  --color-foreground: hsl(220 13% 20%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(220 13% 20%);
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(220 9% 46%);
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-primary: hsl(210 100% 50%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(260 80% 56%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  --color-accent: hsl(280 85% 56%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-ring: hsl(210 100% 50%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(220 13% 20%);
+}
+
+@media (prefers-color-scheme: dark) {
+  @theme {
+    /* Dark mode colors - Modern and Sleek */
+    --color-background: hsl(217 33% 17%);
+    --color-foreground: hsl(210 40% 98%);
+    --color-card: hsl(217 33% 23%);
+    --color-card-foreground: hsl(210 40% 98%);
+    --color-muted: hsl(217 33% 29%);
+    --color-muted-foreground: hsl(215 20% 65%);
+    --color-border: hsl(217 33% 29%);
+    --color-input: hsl(217 33% 29%);
+    --color-primary: hsl(210 100% 50%);
+    --color-primary-foreground: hsl(217 33% 17%);
+    --color-secondary: hsl(260 80% 56%);
+    --color-secondary-foreground: hsl(217 33% 17%);
+    --color-accent: hsl(280 85% 56%);
+    --color-accent-foreground: hsl(217 33% 17%);
+    --color-destructive: hsl(0 84% 60%);
+    --color-destructive-foreground: hsl(217 33% 17%);
+    --color-ring: hsl(210 100% 50%);
+    --color-popover: hsl(217 33% 23%);
+    --color-popover-foreground: hsl(210 40% 98%);
+  }
+}
+
+body {
+  background: hsl(var(--color-background));
+  color: hsl(var(--color-foreground));
+  scroll-behavior: smooth;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--color-background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--color-primary));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--color-secondary));
+}
+
+/* Smooth transitions */
+* {
+  transition-property: background-color, border-color, color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 200ms;
+}
+
+/* Animation for blob effect */
+@keyframes blob {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(20px, -50px) scale(1.1);
+  }
+  50% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  75% {
+    transform: translate(50px, 50px) scale(1.05);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Mobile-specific improvements */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  body {
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Improve touch targets */
+  button,
+  a,
+  input,
+  textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Improve spacing on mobile */
+  section {
+    padding: 1.5rem 1rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+
+  /* Stack content vertically */
+  section {
+    padding: 1rem 0.75rem !important;
+  }
+
+  /* Improve readability */
+  h1 {
+    font-size: 1.75rem !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  h3 {
+    font-size: 1.25rem !important;
+  }
+}
